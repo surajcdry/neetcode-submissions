@@ -1,0 +1,15 @@
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+
+        lookup = {}
+
+        for char in s:
+            lookup[char] = lookup.get(char, 0) + 1
+        for char in t:
+            if lookup.get(char, 0) == 0:
+                return False
+            lookup[char] = lookup[char] - 1
+
+        return True
